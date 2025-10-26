@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTML Preview</title>
+</head>
+<body>
+    {% if html %}
+    <h2>Converted HTML Output</h2>
+    <div style="border: 1px solid #ccc; padding: 10px;" class="output">
+        {{ html|safe }}
+    </div>
+    {% endif %}
+
+    <br>
+</body>
+</html>

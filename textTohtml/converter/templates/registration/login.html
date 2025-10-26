@@ -1,0 +1,33 @@
+<!-- templates/converter/login.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .login-box { max-width: 400px; margin: auto; border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+        input[type="text"], input[type="password"] {
+            width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box;
+        }
+        input[type="submit"] {
+            background-color: #4CAF50; color: white; padding: 10px; border: none; width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>Login</h2>
+        {% if form.errors %}
+            <p style="color: red;">Invalid username or password.</p>
+        {% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <label for="username">Username:</label>
+            {{ form.username }}
+            <label for="password">Password:</label>
+            {{ form.password }}
+            <input type="submit" value="Login">
+        </form>
+    </div>
+</body>
+</html>

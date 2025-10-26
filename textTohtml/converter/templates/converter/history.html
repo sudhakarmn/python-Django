@@ -1,0 +1,14 @@
+
+<!-- history.html -->
+<h2>Your Conversion History</h2>
+<ul>
+  {% for entry in history %}
+    <li>
+      <strong>{{ entry.timestamp }}</strong><br>
+      <em>Input:</em> {{ entry.input_text }}<br>
+      <em>Output:</em> {{ entry.output_html|safe }}
+    </li>
+  {% empty %}
+    <li>No history found.</li>
+  {% endfor %}
+</ul>
