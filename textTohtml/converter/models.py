@@ -10,3 +10,9 @@ class ConversionHistory(models.Model):
 
     def __str__(self):
         return f"{self.user.username} - {self.timestamp}"
+
+
+class Book(models.Model):
+    title = models.CharField(max_length=100)
+    author = models.CharField(max_length=100)
+    published_date = models.DateField()
